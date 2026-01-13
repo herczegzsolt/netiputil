@@ -73,6 +73,7 @@ func PortString(port uint16) string {
 //   - "fe80:db8::1%eth0"
 //   - "[fe80:db8::1%eth0]"
 func StringAddr(s string) (netip.Addr, error) {
+	s = strings.TrimSpace(s)
 	switch {
 	case len(s) == 0: // avoid "unable to parse IP" error
 		return netip.Addr{}, nil
