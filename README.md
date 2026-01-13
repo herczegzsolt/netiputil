@@ -33,3 +33,27 @@ s := netiputil.AddrString(netip.Addr{})     // ""
 s := netiputil.AddrPortString(netip.MustParseAddrPort("[2001:db8::1]:0"))     // 2001:db8::1
 s := netiputil.PortString(0)                // ""
 ```
+
+## github.com/goccy/go-yaml integration
+
+This module has support for the custom marshalers of [github.com/goccy/go-yaml](https://github.com/goccy/go-yaml).
+To override the yaml marshaling behavior of `netip.Addr` and `netip.AddrPort`,
+do a blank import of `github.com/herczegzsolt/netiputil/yaml`.
+
+```go
+import _ "github.com/herczegzsolt/netiputil/yaml"
+import yaml "github.com/goccy/go-yaml"
+
+type A struct {
+	B netip.AddrPort
+}
+
+var a A
+yaml.Unmarshal([]byte(`{B: ":1337"}`), &a) // a.B == netip.AddrPortFrom(netip.Addr{}, 1337)
+```
+
+## Dependencies
+
+Core functionality of this module (`netiputil` package) does only depends on the
+go standard library. The `yaml` package depends on the `github.com/goccy/go-yaml`
+for the purpose of registering custom marshalers.
